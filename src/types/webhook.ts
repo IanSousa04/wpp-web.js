@@ -1,0 +1,2 @@
+export interface WebhookPayload { event: string; timestamp: string; data: any; }
+export type WebhookEvent = 'qr' | 'ready' | 'authenticated' | 'auth_failure' | 'loading_screen' | 'message' | 'message_create' | 'message_ack' | 'message_reaction' | 'media_uploaded' | 'group_join' | 'group_leave' | 'group_update' | 'disconnected' | 'change_state' | 'contact_changed' | 'incoming_call' | 'vote_update';

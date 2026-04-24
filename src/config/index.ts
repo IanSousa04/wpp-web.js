@@ -1,9 +1,32 @@
-import path from "path";
-
-export const MENSAGEM = `Teste`;
-
-export const DELAY_MIN = 1000;
-export const DELAY_MAX = 5000;
-
-export const WWEBJS_AUTH_PATH = path.join(process.cwd(), ".wwebjs_auth");
-export const WWEBJS_CACHE_PATH = path.join(process.cwd(), ".wwebjs_cache");
+import dotenv from 'dotenv';
+dotenv.config();
+export const config = {
+  port: parseInt(process.env.PORT || '3000', 10),
+  globalWebhookUrl: process.env.GLOBAL_WEBHOOK_URL,
+  webhookUrls: {
+    qr: process.env.WEBHOOK_QR_URL,
+    ready: process.env.WEBHOOK_READY_URL,
+    authenticated: process.env.WEBHOOK_AUTHENTICATED_URL,
+    auth_failure: process.env.WEBHOOK_AUTH_FAILURE_URL,
+    loading_screen: process.env.WEBHOOK_LOADING_SCREEN_URL,
+    message: process.env.WEBHOOK_MESSAGE_URL,
+    message_create: process.env.WEBHOOK_MESSAGE_CREATE_URL,
+    message_ack: process.env.WEBHOOK_MESSAGE_ACK_URL,
+    message_reaction: process.env.WEBHOOK_MESSAGE_REACTION_URL,
+    media_uploaded: process.env.WEBHOOK_MEDIA_UPLOADED_URL,
+    group_join: process.env.WEBHOOK_GROUP_JOIN_URL,
+    group_leave: process.env.WEBHOOK_GROUP_LEAVE_URL,
+    group_update: process.env.WEBHOOK_GROUP_UPDATE_URL,
+    disconnected: process.env.WEBHOOK_DISCONNECTED_URL,
+    change_state: process.env.WEBHOOK_CHANGE_STATE_URL,
+    contact_changed: process.env.WEBHOOK_CONTACT_CHANGED_URL,
+    incoming_call: process.env.WEBHOOK_INCOMING_CALL_URL,
+    vote_update: process.env.WEBHOOK_VOTE_UPDATE_URL,
+  },
+  webhookTimeout: parseInt(process.env.WEBHOOK_TIMEOUT || '5000', 10),
+  webhookRetries: parseInt(process.env.WEBHOOK_RETRIES || '3', 10),
+  webhookAuthToken: process.env.WEBHOOK_AUTH_TOKEN,
+  corsOrigin: process.env.CORS_ORIGIN || '*',
+  rateLimitWindowMs: parseInt(process.env.RATE_LIMIT_WINDOW_MS || '900000', 10),
+  rateLimitMax: parseInt(process.env.RATE_LIMIT_MAX || '100', 10),
+};
